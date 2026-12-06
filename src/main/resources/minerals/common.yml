@@ -1,0 +1,64 @@
+# ======================== MINERALES COMUNES ========================
+# Cada mineral es una clave de primer nivel. El nombre de la clave es el ID interno
+# (minúsculas, números y _). Puedes mover minerales entre archivos: lo que manda es
+# el campo 'rarity' (si falta, se usa la rareza del nombre del archivo).
+#
+# Campos:
+#   display-name     Nombre visible.
+#   rarity           COMMON, UNCOMMON, RARE, EPIC, LEGENDARY, MYTHIC, RELIC, EXOTIC, DIVINE.
+#   multiplier       Multiplicador fijo.  (o bien multiplier-min + multiplier-max para un rango)
+#   dimensions       OVERWORLD, NETHER, END.
+#   region           Zona de origen (se usará para decidir dónde aparece).
+#   ores             Yacimientos donde puede aparecer (se enlaza en la Fase 3).
+#   drop-weight      Peso relativo dentro de la tabla de recompensas.
+#   amount-min/max   Cantidad por extracción.
+#   compatible-items WEAPON, ARMOR, TOOL.
+#   traits           Rasgos especiales (se activan en la Fase 7).
+#   appearance       material (de Minecraft) y color (nombre o #RRGGBB).
+#
+# NOTA: la rareza y las cantidades de estos minerales son PROVISIONALES (se ajustan en el balance).
+
+stone:
+  display-name: "Stone"
+  rarity: COMMON
+  multiplier: 0.2
+  dimensions: [OVERWORLD]
+  region: stonewake_cross
+  drop-weight: 100
+  amount-min: 2
+  amount-max: 5
+  compatible-items: [WEAPON, ARMOR, TOOL]
+  appearance:
+    material: COBBLESTONE
+    color: GRAY
+  description: "Piedra común. El material más básico de la forja."
+
+copper:
+  display-name: "Copper"
+  rarity: COMMON
+  multiplier: 0.3
+  dimensions: [OVERWORLD]
+  region: stonewake_cross
+  drop-weight: 80
+  amount-min: 1
+  amount-max: 4
+  compatible-items: [WEAPON, ARMOR, TOOL]
+  appearance:
+    material: RAW_COPPER
+    color: GOLD
+  description: "Metal blando y abundante."
+
+iron:
+  display-name: "Iron"
+  rarity: COMMON
+  multiplier: 0.35
+  dimensions: [OVERWORLD]
+  region: stonewake_cross
+  drop-weight: 70
+  amount-min: 1
+  amount-max: 4
+  compatible-items: [WEAPON, ARMOR, TOOL]
+  appearance:
+    material: RAW_IRON
+    color: WHITE
+  description: "Resistente y fiable para empezar."

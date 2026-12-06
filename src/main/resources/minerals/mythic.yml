@@ -1,0 +1,22 @@
+# ======================== MINERALES MÍTICOS ========================
+# Ver common.yml para la explicación de los campos.
+
+darkryte:
+  display-name: "Darkryte"
+  rarity: MYTHIC
+  multiplier: 6.3
+  dimensions: [OVERWORLD]
+  region: forgotten_kingdom
+  drop-weight: 2
+  amount-min: 1
+  amount-max: 1
+  compatible-items: [ARMOR]
+  traits:
+    - id: SHADOW_DODGE
+      activation-minimum: 10
+      full-power: 30
+      maximum-chance: 15
+  appearance:
+    material: CRYING_OBSIDIAN
+    color: DARK_PURPLE
+  description: "Mineral oscuro que desvía los golpes."

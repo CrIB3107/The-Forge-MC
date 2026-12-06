@@ -1,0 +1,32 @@
+# ======================== MINERALES POCO COMUNES ========================
+# Ver common.yml para la explicación de los campos.
+
+gold:
+  display-name: "Gold"
+  rarity: UNCOMMON
+  multiplier: 0.65
+  dimensions: [OVERWORLD]
+  region: stonewake_cross
+  drop-weight: 40
+  amount-min: 1
+  amount-max: 3
+  compatible-items: [WEAPON, ARMOR, TOOL]
+  appearance:
+    material: RAW_GOLD
+    color: YELLOW
+  description: "Brillante, pero poco duradero."
+
+cobalt:
+  display-name: "Cobalt"
+  rarity: UNCOMMON
+  multiplier: 1.0
+  dimensions: [OVERWORLD]
+  region: forgotten_kingdom
+  drop-weight: 35
+  amount-min: 1
+  amount-max: 3
+  compatible-items: [WEAPON, ARMOR, TOOL]
+  appearance:
+    material: PRISMARINE_SHARD
+    color: BLUE
+  description: "Aleación azulada de las profundidades."

@@ -26,4 +26,9 @@ public final class ConfigManager {
     public String databaseFile() {
         return config.getString("database.file", "data.db");
     }
+
+    /** Tamaño del paso para resolver multiplicadores con rango (0 = continuo). */
+    public double multiplierStep() {
+        return Math.max(0.0, config.getDouble("minerals.multiplier-step", 0.05));
+    }
 }

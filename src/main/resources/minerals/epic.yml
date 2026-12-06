@@ -1,0 +1,43 @@
+# ======================== MINERALES ÉPICOS ========================
+# Ver common.yml para la explicación de los campos.
+# Los rasgos son de referencia y se activarán en la Fase 7.
+
+obsidian:
+  display-name: "Obsidian"
+  rarity: EPIC
+  multiplier: 2.35
+  dimensions: [OVERWORLD]
+  region: forgotten_kingdom
+  drop-weight: 8
+  amount-min: 1
+  amount-max: 2
+  compatible-items: [ARMOR]
+  traits:
+    - id: DEFENSE_BONUS
+      activation-minimum: 10
+      full-power: 30
+      value: 30
+  appearance:
+    material: OBSIDIAN
+    color: DARK_PURPLE
+  description: "Vidrio volcánico casi impenetrable."
+
+mythril:
+  display-name: "Mythril"
+  rarity: EPIC
+  multiplier: 3.5
+  dimensions: [OVERWORLD]
+  region: forgotten_kingdom
+  drop-weight: 6
+  amount-min: 1
+  amount-max: 2
+  compatible-items: [ARMOR]
+  traits:
+    - id: DEFENSE_BONUS
+      activation-minimum: 10
+      full-power: 30
+      value: 15
+  appearance:
+    material: PRISMARINE_CRYSTALS
+    color: AQUA
+  description: "Metal legendario, ligero y resistente."

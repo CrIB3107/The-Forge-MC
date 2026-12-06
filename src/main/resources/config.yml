@@ -1,5 +1,4 @@
 # ===================== The Forge MC =====================
-# Idioma de mensajes (se edita en lang.yml)
 config-version: 1
 
 # Mensajes extra en consola para depurar
@@ -8,3 +7,8 @@ debug: false
 database:
   # Base de datos local (SQLite). No necesitas instalar ni configurar nada.
   file: "data.db"
+
+minerals:
+  # Los minerales con rango de multiplicador (p. ej. 7.5-9.5) se resuelven en pasos de este tamaño,
+  # para que los ítems con el mismo valor se apilen. Pon 0 para valores continuos (no se apilan).
+  multiplier-step: 0.05

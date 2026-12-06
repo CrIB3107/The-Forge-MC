@@ -1,0 +1,20 @@
+# ======================== MINERALES LEGENDARIOS ========================
+# Ver common.yml para la explicación de los campos.
+# arcane_crystal usa un RANGO de multiplicador: el valor concreto se decide al obtenerlo
+# y queda guardado en el ítem (/tf give ... <jugador> arcane_crystal 1 8.5 lo fija a mano).
+
+arcane_crystal:
+  display-name: "Arcane Crystal"
+  rarity: LEGENDARY
+  multiplier-min: 7.5
+  multiplier-max: 9.5
+  dimensions: [OVERWORLD]
+  region: goblin_cave
+  drop-weight: 3
+  amount-min: 1
+  amount-max: 1
+  compatible-items: [WEAPON, ARMOR, TOOL]
+  appearance:
+    material: AMETHYST_SHARD
+    color: LIGHT_PURPLE
+  description: "Cristal que vibra con energía arcana."

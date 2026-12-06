@@ -1,0 +1,47 @@
+# ======================== MINERALES RAROS ========================
+# Ver common.yml para la explicación de los campos.
+
+diamond:
+  display-name: "Diamond"
+  rarity: RARE
+  multiplier: 2.0
+  dimensions: [OVERWORLD]
+  region: forgotten_kingdom
+  drop-weight: 20
+  amount-min: 1
+  amount-max: 2
+  compatible-items: [WEAPON, ARMOR, TOOL]
+  appearance:
+    material: DIAMOND
+    color: AQUA
+  description: "Cristal duro y de gran pureza."
+
+emerald:
+  display-name: "Emerald"
+  rarity: RARE
+  multiplier: 2.55
+  dimensions: [OVERWORLD]
+  region: forgotten_kingdom
+  drop-weight: 15
+  amount-min: 1
+  amount-max: 2
+  compatible-items: [WEAPON, ARMOR, TOOL]
+  appearance:
+    material: EMERALD
+    color: GREEN
+  description: "Gema verde muy codiciada."
+
+ruby:
+  display-name: "Ruby"
+  rarity: RARE
+  multiplier: 2.95
+  dimensions: [OVERWORLD]
+  region: forgotten_kingdom
+  drop-weight: 12
+  amount-min: 1
+  amount-max: 2
+  compatible-items: [WEAPON, ARMOR, TOOL]
+  appearance:
+    material: RED_DYE
+    color: RED
+  description: "Gema roja que parece arder por dentro."
