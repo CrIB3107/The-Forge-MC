@@ -2,10 +2,13 @@ plugins {
     java
 }
 
-group = "com.theforgemc"
-version = property("pluginVersion") as String
+val pluginVersion = project.property("pluginVersion") as String
+val paperApi = project.property("paperApi") as String
+val apiVersion = project.property("apiVersion") as String
+val javaVer = (project.property("javaVersion") as String).toInt()
 
-val javaVer = (property("javaVersion") as String).toInt()
+group = "com.theforgemc"
+version = pluginVersion
 
 repositories {
     mavenCentral()
@@ -14,7 +17,7 @@ repositories {
 
 dependencies {
     // Paper ya incluye Adventure (MiniMessage) y el driver SQLite en el servidor.
-    compileOnly("io.papermc.paper:paper-api:${property("paperApi")}")
+    compileOnly("io.papermc.paper:paper-api:$paperApi")
 }
 
 tasks {
@@ -24,8 +27,8 @@ tasks {
     }
     processResources {
         val props = mapOf(
-            "version" to project.version.toString(),
-            "apiVersion" to property("apiVersion").toString()
+            "version" to pluginVersion,
+            "apiVersion" to apiVersion
         )
         inputs.properties(props)
         filteringCharset = "UTF-8"
