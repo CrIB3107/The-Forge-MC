@@ -8,6 +8,7 @@ obsidian:
   multiplier: 2.35
   dimensions: [OVERWORLD]
   region: forgotten_kingdom
+  ores: [deepslate]
   drop-weight: 8
   amount-min: 1
   amount-max: 2
@@ -28,6 +29,7 @@ mythril:
   multiplier: 3.5
   dimensions: [OVERWORLD]
   region: forgotten_kingdom
+  ores: [deepslate]
   drop-weight: 6
   amount-min: 1
   amount-max: 2

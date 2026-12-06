@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit;
 public final class DataManager {
 
     /** Versión actual del esquema. Se incrementa cuando una fase añada tablas. */
-    private static final int SCHEMA_VERSION = 1;
+    private static final int SCHEMA_VERSION = 2;
 
     @FunctionalInterface
     public interface SqlTask<T> {
@@ -75,22 +75,34 @@ public final class DataManager {
     }
 
     private void migrate() throws SQLException {
-        int current = 0;
+        int stored = 0;
         try (PreparedStatement ps = connection.prepareStatement("SELECT value FROM meta WHERE key = 'schema_version'");
              ResultSet rs = ps.executeQuery()) {
             if (rs.next()) {
-                current = Integer.parseInt(rs.getString(1));
+                stored = Integer.parseInt(rs.getString(1));
             }
         }
-        // Las migraciones futuras se añadirán aquí: if (current < 2) { ...; current = 2; }
-        if (current < SCHEMA_VERSION) {
+        int current = stored;
+
+        // v2 (Fase 3): registro de bloques sustituidos por yacimientos, para restaurarlos tras un cierre inesperado
+        if (current < 2) {
+            try (Statement st = connection.createStatement()) {
+                st.execute("CREATE TABLE IF NOT EXISTS deposit_journal ("
+                        + "world TEXT NOT NULL, x INTEGER NOT NULL, y INTEGER NOT NULL, z INTEGER NOT NULL, "
+                        + "original TEXT NOT NULL, created INTEGER NOT NULL, "
+                        + "PRIMARY KEY (world, x, y, z))");
+            }
+            current = 2;
+        }
+        // Las migraciones futuras se añadirán aquí: if (current < 3) { ...; current = 3; }
+
+        if (current != stored) {
             try (PreparedStatement ps = connection.prepareStatement(
                     "INSERT INTO meta (key, value) VALUES ('schema_version', ?) "
                             + "ON CONFLICT(key) DO UPDATE SET value = excluded.value")) {
-                ps.setString(1, String.valueOf(SCHEMA_VERSION));
+                ps.setString(1, String.valueOf(current));
                 ps.executeUpdate();
             }
-            current = SCHEMA_VERSION;
         }
         this.schemaVersion = current;
     }

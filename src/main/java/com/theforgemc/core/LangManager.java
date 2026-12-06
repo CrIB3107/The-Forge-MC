@@ -15,7 +15,7 @@ import java.nio.charset.StandardCharsets;
 
 /**
  * Mensajes traducibles (lang.yml) con formato MiniMessage.
- * Los textos que falten en el archivo del servidor se completan con los del .jar.
+ * Los textos faltantes en el archivo del servidor se completan con los del .jar.
  */
 public final class LangManager {
 
@@ -43,13 +43,9 @@ public final class LangManager {
         }
     }
 
-    /**
-     * Texto crudo de una clave. Se usa getString(key) sin valor de respaldo a propósito:
-     * es la variante que sí consulta los valores por defecto del .jar.
-     */
+    /** Texto crudo de una clave. */
     public String raw(String key) {
-        String value = lang.getString(key);
-        return value != null ? value : "<red>[falta mensaje: " + key + "]";
+        return lang.getString(key, "<red>[falta mensaje: " + key + "]");
     }
 
     /**
@@ -57,8 +53,7 @@ public final class LangManager {
      * Ejemplo: component("info-version", "version", "0.1.0")
      */
     public Component component(String key, String... placeholders) {
-        String prefix = lang.getString("prefix");
-        String text = raw(key).replace("{prefix}", prefix != null ? prefix : "");
+        String text = raw(key).replace("{prefix}", lang.getString("prefix", ""));
         for (int i = 0; i + 1 < placeholders.length; i += 2) {
             text = text.replace("{" + placeholders[i] + "}", placeholders[i + 1]);
         }

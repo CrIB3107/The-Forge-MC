@@ -5,6 +5,9 @@ import com.theforgemc.core.LangManager;
 import com.theforgemc.mineral.Mineral;
 import com.theforgemc.mineral.MineralItemFactory;
 import com.theforgemc.mineral.Rarity;
+import com.theforgemc.ore.Deposit;
+import com.theforgemc.ore.OreFamily;
+import org.bukkit.block.Block;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -47,9 +50,12 @@ public final class TfCommand implements CommandExecutor, TabCompleter {
                 plugin.reloadAll();
                 lang.send(sender, "reloaded");
                 lang.send(sender, "reloaded-minerals", "count", String.valueOf(plugin.minerals().count()));
+                lang.send(sender, "reloaded-families", "count", String.valueOf(plugin.families().all().size()));
             }
             case "give" -> handleGive(sender, args);
             case "minerals" -> handleMinerals(sender, args);
+            case "givepick" -> handleGivePick(sender, args);
+            case "deposit" -> handleDeposit(sender, args);
             default -> lang.send(sender, "unknown-command");
         }
         return true;
@@ -74,6 +80,8 @@ public final class TfCommand implements CommandExecutor, TabCompleter {
             lang.send(sender, "help-reload");
             lang.send(sender, "help-give");
             lang.send(sender, "help-minerals");
+            lang.send(sender, "help-givepick");
+            lang.send(sender, "help-deposit");
         }
     }
 
@@ -90,6 +98,7 @@ public final class TfCommand implements CommandExecutor, TabCompleter {
         lang.send(sender, "info-server", "server", Bukkit.getName(), "mc", Bukkit.getMinecraftVersion());
         lang.send(sender, "info-database", "status", dbStatus);
         lang.send(sender, "info-minerals", "count", String.valueOf(plugin.minerals().count()));
+        lang.send(sender, "info-deposits", "count", String.valueOf(plugin.deposits().count()));
         lang.send(sender, "info-floodgate", "status", floodgate);
         if (sender instanceof Player player) {
             String client = lang.raw(plugin.floodgate().isBedrock(player) ? "client-bedrock" : "client-java");
@@ -238,6 +247,113 @@ public final class TfCommand implements CommandExecutor, TabCompleter {
         }
     }
 
+    // ------------------------------------------------------------------ givepick
+
+    /** /tf givepick <jugador> <nivel> */
+    private void handleGivePick(CommandSender sender, String[] args) {
+        LangManager lang = plugin.lang();
+        if (!requireAdmin(sender)) {
+            return;
+        }
+        if (args.length < 3) {
+            lang.send(sender, "givepick-usage");
+            return;
+        }
+        Player target = Bukkit.getPlayerExact(args[1]);
+        if (target == null) {
+            lang.send(sender, "player-not-found", "player", args[1]);
+            return;
+        }
+        int level;
+        try {
+            level = Integer.parseInt(args[2]);
+        } catch (NumberFormatException e) {
+            level = -1;
+        }
+        ItemStack pick = level >= 1 ? plugin.pickaxes().create(level) : null;
+        if (pick == null) {
+            lang.send(sender, "invalid-level", "max", String.valueOf(plugin.pickaxes().maxLevel()));
+            return;
+        }
+        for (ItemStack leftover : target.getInventory().addItem(pick).values()) {
+            target.getWorld().dropItemNaturally(target.getLocation(), leftover);
+        }
+        lang.send(sender, "givepick-success", "level", String.valueOf(level), "player", target.getName());
+        if (!target.equals(sender)) {
+            lang.send(target, "givepick-received", "level", String.valueOf(level));
+        }
+    }
+
+    // ------------------------------------------------------------------ deposit
+
+    /** /tf deposit spawn <familia> [rareza] | clear | info */
+    private void handleDeposit(CommandSender sender, String[] args) {
+        LangManager lang = plugin.lang();
+        if (!requireAdmin(sender)) {
+            return;
+        }
+        String action = args.length >= 2 ? args[1].toLowerCase(Locale.ROOT) : "";
+
+        switch (action) {
+            case "clear" -> lang.send(sender, "deposit-cleared", "count", String.valueOf(plugin.deposits().clearAll()));
+            case "info" -> {
+                lang.send(sender, "deposit-info-header", "count", String.valueOf(plugin.deposits().count()));
+                for (OreFamily family : plugin.families().all()) {
+                    lang.send(sender, "deposit-info-line",
+                            "id", family.id(),
+                            "name", family.displayName(),
+                            "dimension", plugin.mineralItems().dimensionName(family.dimension()),
+                            "level", String.valueOf(family.requiredPickaxeLevel()),
+                            "seconds", MineralItemFactory.formatNumber(family.baseSeconds()));
+                }
+            }
+            case "spawn" -> {
+                if (!(sender instanceof Player player)) {
+                    lang.send(sender, "player-only");
+                    return;
+                }
+                if (args.length < 3) {
+                    lang.send(sender, "deposit-usage");
+                    return;
+                }
+                OreFamily family = plugin.families().get(args[2]);
+                if (family == null) {
+                    lang.send(sender, "family-not-found", "family", args[2]);
+                    return;
+                }
+                Rarity rarity;
+                if (args.length >= 4) {
+                    rarity = Rarity.fromId(args[3]);
+                    if (rarity == null) {
+                        lang.send(sender, "unknown-rarity", "value", args[3]);
+                        return;
+                    }
+                } else {
+                    rarity = plugin.deposits().pickRarity(family);
+                    if (rarity == null) {
+                        lang.send(sender, "deposit-no-pool");
+                        return;
+                    }
+                }
+                Block target = player.getTargetBlockExact(6);
+                if (target == null || target.getType().isAir()) {
+                    lang.send(sender, "deposit-no-target");
+                    return;
+                }
+                Deposit deposit = plugin.deposits().spawn(target, family, rarity, null);
+                if (deposit == null) {
+                    lang.send(sender, "deposit-exists");
+                    return;
+                }
+                lang.send(sender, "deposit-spawned",
+                        "color", rarity.color().asHexString(),
+                        "rarity", plugin.mineralItems().rarityName(rarity),
+                        "family", family.displayName());
+            }
+            default -> lang.send(sender, "deposit-usage");
+        }
+    }
+
     // ------------------------------------------------------------------ tab
 
     @Override
@@ -253,6 +369,8 @@ public final class TfCommand implements CommandExecutor, TabCompleter {
                 options.add("reload");
                 options.add("give");
                 options.add("minerals");
+                options.add("givepick");
+                options.add("deposit");
             }
         } else if (admin) {
             String sub = args[0].toLowerCase(Locale.ROOT);
@@ -273,6 +391,24 @@ public final class TfCommand implements CommandExecutor, TabCompleter {
             } else if (sub.equals("minerals") && args.length == 2) {
                 for (Rarity rarity : Rarity.values()) {
                     options.add(rarity.id());
+                }
+            } else if (sub.equals("givepick")) {
+                if (args.length == 2) {
+                    Bukkit.getOnlinePlayers().forEach(p -> options.add(p.getName()));
+                } else if (args.length == 3) {
+                    for (int i = 1; i <= plugin.pickaxes().maxLevel(); i++) {
+                        options.add(String.valueOf(i));
+                    }
+                }
+            } else if (sub.equals("deposit")) {
+                if (args.length == 2) {
+                    options.addAll(List.of("spawn", "clear", "info"));
+                } else if (args.length == 3 && args[1].equalsIgnoreCase("spawn")) {
+                    options.addAll(plugin.families().ids());
+                } else if (args.length == 4 && args[1].equalsIgnoreCase("spawn")) {
+                    for (Rarity rarity : Rarity.values()) {
+                        options.add(rarity.id());
+                    }
                 }
             }
         }

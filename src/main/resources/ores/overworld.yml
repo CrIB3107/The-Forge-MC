@@ -1,0 +1,54 @@
+# ======================== YACIMIENTOS DEL OVERWORLD ========================
+# Un yacimiento es temporal: aparece mientras un jugador mina bloques "anfitriones" cercanos,
+# se muestra con un bloque de color según su rareza y vuelve a su bloque original si nadie lo extrae.
+#
+# Qué minerales entrega un yacimiento (familia + rareza): los minerales de esa rareza cuyo campo 'ores'
+# incluye la familia (o todos los de la dimensión si el mineral no tiene 'ores').
+#
+# Campos de una familia:
+#   display-name            Nombre visible.
+#   required-pickaxe-level  Nivel de pico necesario (ver pickaxes.yml).
+#   base-seconds            Segundos de extracción de un yacimiento COMÚN con un pico de velocidad 1.0.
+#                           Las rarezas superiores multiplican este tiempo (config.yml -> mining.rarity-time-multiplier).
+#   hosts                   Bloques que pueden convertirse en yacimiento de esta familia.
+#   min-y / max-y           Altura en la que puede generarse.
+#   spawn-weight            Peso relativo si varias familias comparten un bloque anfitrión.
+#   rarity-weights          Probabilidad relativa de cada rareza (las rarezas sin minerales asignados se ignoran).
+#   display-blocks          (Opcional) Bloque con el que se muestra cada rareza. Por defecto:
+#                           COMMON RAW_GOLD_BLOCK, UNCOMMON LAPIS_BLOCK, RARE EMERALD_BLOCK, EPIC AMETHYST_BLOCK,
+#                           LEGENDARY RAW_COPPER_BLOCK, MYTHIC REDSTONE_BLOCK, RELIC DIAMOND_BLOCK,
+#                           EXOTIC PINK_CONCRETE, DIVINE QUARTZ_BLOCK.
+
+dimension: OVERWORLD
+
+families:
+  stone:
+    display-name: "Piedra normal"
+    required-pickaxe-level: 1
+    base-seconds: 3.0
+    min-y: -8
+    max-y: 320
+    spawn-weight: 1
+    hosts: [STONE, GRANITE, DIORITE, ANDESITE]
+    rarity-weights:
+      COMMON: 70
+      UNCOMMON: 22
+      RARE: 6
+      EPIC: 1.8
+      LEGENDARY: 0.2
+
+  deepslate:
+    display-name: "Piedra profunda"
+    required-pickaxe-level: 2
+    base-seconds: 5.0
+    min-y: -64
+    max-y: 8
+    spawn-weight: 1
+    hosts: [DEEPSLATE, TUFF]
+    rarity-weights:
+      COMMON: 15
+      UNCOMMON: 35
+      RARE: 30
+      EPIC: 14
+      LEGENDARY: 5
+      MYTHIC: 1

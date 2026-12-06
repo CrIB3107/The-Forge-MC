@@ -9,7 +9,8 @@
 #   multiplier       Multiplicador fijo.  (o bien multiplier-min + multiplier-max para un rango)
 #   dimensions       OVERWORLD, NETHER, END.
 #   region           Zona de origen (se usará para decidir dónde aparece).
-#   ores             Yacimientos donde puede aparecer (se enlaza en la Fase 3).
+#   ores             Familias de roca (ores/*.yml) donde puede aparecer. Si se omite, aparece en todas las
+#                    familias de sus dimensiones.
 #   drop-weight      Peso relativo dentro de la tabla de recompensas.
 #   amount-min/max   Cantidad por extracción.
 #   compatible-items WEAPON, ARMOR, TOOL.
@@ -24,6 +25,7 @@ stone:
   multiplier: 0.2
   dimensions: [OVERWORLD]
   region: stonewake_cross
+  ores: [stone]
   drop-weight: 100
   amount-min: 2
   amount-max: 5
@@ -39,6 +41,7 @@ copper:
   multiplier: 0.3
   dimensions: [OVERWORLD]
   region: stonewake_cross
+  ores: [stone]
   drop-weight: 80
   amount-min: 1
   amount-max: 4
@@ -54,6 +57,7 @@ iron:
   multiplier: 0.35
   dimensions: [OVERWORLD]
   region: stonewake_cross
+  ores: [stone]
   drop-weight: 70
   amount-min: 1
   amount-max: 4

@@ -12,3 +12,70 @@ minerals:
   # Los minerales con rango de multiplicador (p. ej. 7.5-9.5) se resuelven en pasos de este tamaño,
   # para que los ítems con el mismo valor se apilen. Pon 0 para valores continuos (no se apilan).
   multiplier-step: 0.05
+
+# ======================== YACIMIENTOS TEMPORALES ========================
+deposits:
+  enabled: true
+  disabled-worlds: []
+  # Probabilidad (0 a 1) de que aparezca un yacimiento al minar un bloque anfitrión.
+  spawn-chance: 0.04
+  # Pausa mínima entre apariciones para un mismo jugador.
+  spawn-cooldown-seconds: 6
+  # Radio alrededor del bloque minado donde puede aparecer, e intentos de búsqueda.
+  spawn-radius: 5
+  spawn-attempts: 40
+  # Caras del bloque que deben tocar aire o agua (evita yacimientos enterrados).
+  min-exposed-faces: 2
+  # Distancia mínima entre yacimientos.
+  min-distance-between: 4
+  # Segundos que vive un yacimiento sin ser extraído antes de volver a su bloque original.
+  lifetime-seconds: 300
+  max-per-player: 3
+  max-total: 150
+  # Sonido breve al aparecer un yacimiento cerca de ti.
+  spawn-sound: true
+
+# ======================== MINERÍA ========================
+mining:
+  # Distancia máxima (bloques) para picar un yacimiento.
+  reach: 6
+  # Exigir golpes recientes para que el progreso avance. Si en Bedrock no avanzara,
+  # pon require-swing-bedrock en false (la sesión seguirá cancelándose al dejar de picar).
+  require-swing: true
+  require-swing-bedrock: true
+  swing-timeout-ticks: 20
+  # Ticks de tolerancia si el jugador aparta la mirada un instante.
+  lost-target-grace-ticks: 8
+  # Segundos que se conserva el progreso si el jugador suelta el yacimiento.
+  progress-keep-seconds: 3
+  # Nivel de Mining Fatigue que evita que el cliente rompa el bloque por su cuenta.
+  fatigue-amplifier: 4
+  # Probabilidad de que el botín sea de la rareza inmediatamente superior.
+  upgrade-chance: 0.02
+  # Multiplica el tiempo de extracción según la rareza del yacimiento.
+  rarity-time-multiplier:
+    common: 1.0
+    uncommon: 1.6
+    rare: 2.5
+    epic: 4.0
+    legendary: 6.0
+    mythic: 8.0
+    relic: 10.0
+    exotic: 12.0
+    divine: 15.0
+
+# ======================== VISUALES ========================
+visuals:
+  # Partículas de color (pocas, solo cerca del jugador y limitadas por jugador).
+  particles: true
+  particle-range: 24
+  particle-max-deposits: 6
+  particle-count: 3
+  # Cada cuántos ticks se refrescan partículas y brillo (requiere reiniciar para aplicar).
+  interval-ticks: 10
+  # Contorno brillante de color (solo jugadores Java; en Bedrock no existe).
+  java-glow: true
+  glow-range: 40
+  # Barra con el nombre del yacimiento más cercano.
+  bossbar: true
+  bossbar-range: 6

@@ -67,3 +67,41 @@ dimension-end: "End"
 category-weapon: "Armas"
 category-armor: "Armaduras"
 category-tool: "Herramientas"
+
+# --- Fase 3: yacimientos y minería ---
+reloaded-families: "{prefix}<gray>Familias de roca cargadas: <white>{count}"
+info-deposits: "<gray> Yacimientos activos: <white>{count}"
+
+help-givepick: "<gray> /tf givepick <jugador> <nivel> <dark_gray>- <white>Entrega un pico (admin)"
+help-deposit: "<gray> /tf deposit <spawn|clear|info> <dark_gray>- <white>Gestiona yacimientos (admin)"
+
+givepick-usage: "{prefix}<red>Uso: <yellow>/tf givepick <jugador> <nivel>"
+invalid-level: "{prefix}<red>Nivel inválido (entre 1 y {max})."
+givepick-success: "{prefix}<green>Entregaste un pico de nivel <white>{level}</white> a <white>{player}</white>."
+givepick-received: "{prefix}<green>Recibiste un pico de nivel <white>{level}</white>."
+
+deposit-usage: "{prefix}<red>Uso: <yellow>/tf deposit spawn <familia> [rareza]</yellow> <gray>| <yellow>clear</yellow> <gray>| <yellow>info"
+family-not-found: "{prefix}<red>No existe la familia <yellow>{family}</yellow>. Usa <yellow>/tf deposit info</yellow>."
+deposit-no-pool: "{prefix}<red>Esa familia no tiene minerales asignados."
+deposit-no-target: "{prefix}<red>Mira un bloque a menos de 6 bloques de distancia."
+deposit-exists: "{prefix}<red>Ese bloque ya es un yacimiento."
+deposit-spawned: "{prefix}<green>Yacimiento creado: <color:{color}>{rarity}</color> <gray>({family})"
+deposit-cleared: "{prefix}<green>Yacimientos eliminados: <white>{count}"
+deposit-info-header: "{prefix}<yellow>Familias de roca <gray>(yacimientos activos: <white>{count}</white>)"
+deposit-info-line: "<gray> • <white>{id} <dark_gray>({name}) <gray>{dimension} | pico nivel <white>{level}</white> | <white>{seconds}s</white> base"
+
+# Mensajes sobre la barra de acción (aparecen sobre el inventario)
+mining-need-pickaxe: "<red>Necesitas un pico de nivel <yellow>{level}</yellow> o superior para este yacimiento."
+mining-in-use: "<yellow>Otro jugador ya está extrayendo este yacimiento."
+mining-survival-only: "<red>Solo puedes extraer yacimientos en modo supervivencia."
+mining-reward: "<green>+{amount} <color:{color}>{mineral}</color>"
+mining-empty: "<gray>El yacimiento estaba vacío."
+
+# Barra (BossBar) del yacimiento más cercano
+bossbar-idle: "<color:{color}><bold>{rarity}</bold></color> <gray>- {family}"
+bossbar-locked: "<color:{color}><bold>{rarity}</bold></color> <gray>- {family} <red>[Pico nivel {level}]"
+bossbar-mining: "<color:{color}><bold>{rarity}</bold></color> <gray>- {family} <white>{percent}%"
+
+# Lore de los picos
+pickaxe-lore-level: "<gray>Nivel de minería: <white>{level}"
+pickaxe-lore-speed: "<gray>Velocidad: <white>x{speed}"

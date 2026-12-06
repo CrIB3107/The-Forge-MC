@@ -7,6 +7,7 @@ gold:
   multiplier: 0.65
   dimensions: [OVERWORLD]
   region: stonewake_cross
+  ores: [stone, deepslate]
   drop-weight: 40
   amount-min: 1
   amount-max: 3
@@ -22,6 +23,7 @@ cobalt:
   multiplier: 1.0
   dimensions: [OVERWORLD]
   region: forgotten_kingdom
+  ores: [deepslate]
   drop-weight: 35
   amount-min: 1
   amount-max: 3

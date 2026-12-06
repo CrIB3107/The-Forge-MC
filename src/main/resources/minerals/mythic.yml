@@ -7,6 +7,7 @@ darkryte:
   multiplier: 6.3
   dimensions: [OVERWORLD]
   region: forgotten_kingdom
+  ores: [deepslate]
   drop-weight: 2
   amount-min: 1
   amount-max: 1

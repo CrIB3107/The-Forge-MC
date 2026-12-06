@@ -1,0 +1,46 @@
+# ======================== PICOS ========================
+# Cada yacimiento exige un nivel mínimo de pico (ver ores/*.yml). El nivel se guarda en el ítem.
+# De momento los picos se entregan con /tf givepick; en la Fase 4 se podrán comprar con minerales.
+#
+# vanilla-pickaxe-level: nivel que se asigna a cualquier pico vanilla (sin datos de The Forge).
+#                        Pon 0 para que los picos vanilla no sirvan para minar yacimientos.
+# speed: multiplicador de velocidad de extracción (1.0 = normal).
+
+vanilla-pickaxe-level: 1
+
+levels:
+  1:
+    display-name: "Pico de Piedra"
+    material: STONE_PICKAXE
+    speed: 1.0
+    color: GRAY
+  2:
+    display-name: "Pico de Hierro"
+    material: IRON_PICKAXE
+    speed: 1.5
+    color: WHITE
+  3:
+    display-name: "Pico de Diamante"
+    material: DIAMOND_PICKAXE
+    speed: 2.2
+    color: AQUA
+  4:
+    display-name: "Pico de Netherita"
+    material: NETHERITE_PICKAXE
+    speed: 3.2
+    color: DARK_GRAY
+  5:
+    display-name: "Pico Volcánico"
+    material: NETHERITE_PICKAXE
+    speed: 4.5
+    color: GOLD
+  6:
+    display-name: "Pico del Vacío"
+    material: NETHERITE_PICKAXE
+    speed: 6.0
+    color: DARK_PURPLE
+  7:
+    display-name: "Pico Estelar"
+    material: NETHERITE_PICKAXE
+    speed: 8.0
+    color: LIGHT_PURPLE

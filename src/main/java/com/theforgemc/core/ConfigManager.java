@@ -8,6 +8,7 @@ public final class ConfigManager {
 
     private final JavaPlugin plugin;
     private FileConfiguration config;
+    private Settings settings;
 
     public ConfigManager(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -17,6 +18,11 @@ public final class ConfigManager {
         plugin.saveDefaultConfig();
         plugin.reloadConfig();
         this.config = plugin.getConfig();
+        this.settings = new Settings(config);
+    }
+
+    public Settings settings() {
+        return settings;
     }
 
     public boolean debug() {

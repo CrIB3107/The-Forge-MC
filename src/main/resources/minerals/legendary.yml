@@ -10,6 +10,7 @@ arcane_crystal:
   multiplier-max: 9.5
   dimensions: [OVERWORLD]
   region: goblin_cave
+  ores: [deepslate]
   drop-weight: 3
   amount-min: 1
   amount-max: 1
