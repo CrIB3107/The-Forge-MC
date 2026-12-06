@@ -1,0 +1,21 @@
+name: TheForgeMC
+version: '${version}'
+main: com.theforgemc.TheForgeMCPlugin
+api-version: '${apiVersion}'
+description: Minería, recolección y forja con minerales combinables. Compatible con Java y Bedrock (Geyser).
+softdepend: [floodgate, WorldGuard, PlaceholderAPI]
+
+commands:
+  tf:
+    description: Comando principal de The Forge MC
+    usage: /tf help
+    aliases: [theforge]
+    permission: theforgemc.use
+
+permissions:
+  theforgemc.use:
+    description: Permite usar los comandos básicos
+    default: true
+  theforgemc.admin:
+    description: Permite usar los comandos de administración
+    default: op

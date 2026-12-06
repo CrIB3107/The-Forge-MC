@@ -1,0 +1,25 @@
+# Mensajes del plugin. Formato MiniMessage: https://docs.advntr.dev/minimessage/format.html
+prefix: "<gold><bold>TheForge</bold></gold> <dark_gray>»</dark_gray> "
+
+player-only: "{prefix}<red>Este comando solo puede usarlo un jugador."
+no-permission: "{prefix}<red>No tienes permiso para hacer eso."
+unknown-command: "{prefix}<red>Subcomando desconocido. Usa <yellow>/tf help</yellow>."
+reloaded: "{prefix}<green>Configuración y mensajes recargados."
+
+help-header: "{prefix}<yellow>Comandos disponibles:"
+help-help: "<gray> /tf help <dark_gray>- <white>Muestra esta ayuda"
+help-info: "<gray> /tf info <dark_gray>- <white>Estado del plugin"
+help-reload: "<gray> /tf reload <dark_gray>- <white>Recarga configuración (admin)"
+
+info-header: "{prefix}<yellow>Estado de The Forge MC"
+info-version: "<gray> Versión del plugin: <white>{version}"
+info-server: "<gray> Servidor: <white>{server} {mc}"
+info-database: "<gray> Base de datos: <white>{status}"
+info-floodgate: "<gray> Floodgate: <white>{status}"
+info-client: "<gray> Tu cliente: <white>{client}"
+status-ok: "OK (schema v{schema})"
+status-error: "ERROR"
+status-detected: "detectado"
+status-missing: "no detectado"
+client-java: "Java"
+client-bedrock: "Bedrock"

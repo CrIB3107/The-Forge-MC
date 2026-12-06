@@ -1,0 +1,29 @@
+package com.theforgemc.core;
+
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.plugin.java.JavaPlugin;
+
+/** Acceso tipado a config.yml. Los valores ausentes usan el config.yml embebido como respaldo. */
+public final class ConfigManager {
+
+    private final JavaPlugin plugin;
+    private FileConfiguration config;
+
+    public ConfigManager(JavaPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    public void load() {
+        plugin.saveDefaultConfig();
+        plugin.reloadConfig();
+        this.config = plugin.getConfig();
+    }
+
+    public boolean debug() {
+        return config.getBoolean("debug", false);
+    }
+
+    public String databaseFile() {
+        return config.getString("database.file", "data.db");
+    }
+}
